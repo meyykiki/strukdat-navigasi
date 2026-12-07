@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigasi Multi Tujuan - Kampus ITS</title>
+
+    <!-- CSS resmi Leaflet 1.9.4 dari CDN jsdelivr untuk merender komponen peta -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
+
+    <!-- CSS buatan sendiri untuk tampilan panel dan marker -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Pembungkus utama agar panel kiri dan peta bisa duduk berdampingan -->
+    <div class="wadah-utama">
+
+        <!-- Panel kiri berisi judul, informasi, dan kontrol aplikasi -->
+        <aside id="panel-kiri" class="panel-kiri">
+            <header class="header-tema">
+                <h1>Navigasi Multi Tujuan</h1>
+                <p>Kampus ITS Sukolilo &bull; Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+            </header>
+
+            <!-- Kartu informasi tahap awal (interaksi & algoritma akan diisi di tahap berikutnya) -->
+            <section class="kartu">
+                <h2>Peta Jaringan Lokasi ITS</h2>
+                <p class="teks-bantuan">
+                    Arahkan kursor (hover) ke titik lingkaran di peta untuk melihat nama lokasi.
+                    Garis abu-abu putus-putus menunjukkan jalan dua arah yang menghubungkan antar lokasi.
+                </p>
+
+                <!-- Legenda warna marker sesuai kesepakatan -->
+                <div class="daftar-legenda">
+                    <div class="item-legenda">
+                        <span class="contoh-titik titik-tosca"></span>
+                        <span>Lokasi kampus (marker biasa)</span>
+                    </div>
+                    <div class="item-legenda">
+                        <span class="contoh-titik titik-kuning">S</span>
+                        <span>Titik awal (akan aktif di Tahap 4)</span>
+                    </div>
+                    <div class="item-legenda">
+                        <span class="contoh-titik titik-merah">1</span>
+                        <span>Titik tujuan (akan aktif di Tahap 4)</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="kartu">
+                <h2>Status Proyek</h2>
+                <p class="teks-bantuan">
+                    <strong>Tahap 1 selesai:</strong> Kerangka halaman, data 13 lokasi ITS, jaringan jalan, dan tampilan peta sudah dimuat.
+                </p>
+            </section>
+        </aside>
+
+        <!-- Area peta memenuhi sisa layar di sebelah kanan -->
+        <main class="area-peta">
+            <div id="peta"></div>
+        </main>
+
+    </div>
+
+    <!-- Urutan script WAJIB: leaflet -> data.js -> algoritma.js -> app.js -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/algoritma.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
