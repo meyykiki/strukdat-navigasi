@@ -3,61 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Navigasi Multi Tujuan - Kampus ITS</title>
+    <title>ITS MAPS</title>
 
     <!-- CSS resmi Leaflet 1.9.4 dari CDN jsdelivr untuk merender komponen peta -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
 
-    <!-- CSS buatan sendiri untuk tampilan panel dan marker -->
+    <!-- CSS buatan sendiri untuk tampilan malam berbulan yang natural dan responsif HP -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Pembungkus utama agar panel kiri dan peta bisa duduk berdampingan -->
+    <!-- Pembungkus utama agar panel kiri dan area peta berdampingan -->
     <div class="wadah-utama">
 
-        <!-- Panel kiri berisi judul, informasi, dan kontrol aplikasi -->
+        <!-- Panel kontrol di sebelah kiri -->
         <aside id="panel-kiri" class="panel-kiri">
             <header class="header-tema">
-                <h1>Navigasi Multi Tujuan</h1>
-                <p>Kampus ITS Sukolilo &bull; Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+                <!-- Dekorasi shape bulan sabit dan bintang halus di latar header -->
+                <svg class="dekorasi-bulan-header" viewBox="0 0 120 80" aria-hidden="true">
+                    <circle cx="20" cy="18" r="1.2" fill="#fef3c7" opacity="0.6" />
+                    <circle cx="48" cy="12" r="1" fill="#e2e8f0" opacity="0.45" />
+                    <circle cx="96" cy="64" r="1.3" fill="#fef3c7" opacity="0.5" />
+                    <path d="M92 14 A22 22 0 1 0 112 44 A17 17 0 1 1 92 14 Z" fill="#fde68a" opacity="0.22" />
+                </svg>
+
+                <div class="merek-aplikasi">
+                    <span class="ikon-bulan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+                        </svg>
+                    </span>
+                    <h1>ITS MAPS</h1>
+                </div>
+                <span class="lencana-wilayah">Sukolilo</span>
             </header>
 
-            <!-- Kartu informasi tahap awal (interaksi & algoritma akan diisi di tahap berikutnya) -->
+            <!-- Kartu pilihan titik perjalanan -->
             <section class="kartu">
-                <h2>Peta Jaringan Lokasi ITS</h2>
-                <p class="teks-bantuan">
-                    Arahkan kursor (hover) ke titik lingkaran di peta untuk melihat nama lokasi.
-                    Garis abu-abu putus-putus menunjukkan jalan dua arah yang menghubungkan antar lokasi.
-                </p>
+                <h2>Titik Perjalanan</h2>
 
-                <!-- Legenda warna marker sesuai kesepakatan -->
-                <div class="daftar-legenda">
-                    <div class="item-legenda">
-                        <span class="contoh-titik titik-tosca"></span>
-                        <span>Lokasi kampus (marker biasa)</span>
+                <div class="blok-pilihan">
+                    <div class="label-kecil">Titik Awal</div>
+                    <div id="tampilan-titik-awal" class="item-kosong">
+                        Pilih titik awal langsung di peta
                     </div>
-                    <div class="item-legenda">
-                        <span class="contoh-titik titik-kuning">S</span>
-                        <span>Titik awal (akan aktif di Tahap 4)</span>
-                    </div>
-                    <div class="item-legenda">
-                        <span class="contoh-titik titik-merah">1</span>
-                        <span>Titik tujuan (akan aktif di Tahap 4)</span>
+                </div>
+
+                <div class="blok-pilihan">
+                    <div class="label-kecil">Tujuan</div>
+                    <div id="daftar-tujuan-panel" class="daftar-tujuan-panel">
+                        <div class="item-kosong">Tambahkan satu atau beberapa tujuan</div>
                     </div>
                 </div>
             </section>
 
+            <!-- Kartu pilihan metode rute -->
             <section class="kartu">
-                <h2>Status Proyek</h2>
-                <p class="teks-bantuan">
-                    <strong>Tahap 1 selesai:</strong> Kerangka halaman, data 13 lokasi ITS, jaringan jalan, dan tampilan peta sudah dimuat.
-                </p>
+                <h2>Mode Rute</h2>
+                <div class="daftar-mode">
+                    <label class="kartu-radio aktif" id="label-mode-urut">
+                        <input type="radio" name="mode-rute" value="urut" checked>
+                        <div class="isi-radio">
+                            <strong>Sesuai Urutan</strong>
+                            <span>Ikuti urutan pilihanmu</span>
+                        </div>
+                    </label>
+
+                    <label class="kartu-radio" id="label-mode-greedy">
+                        <input type="radio" name="mode-rute" value="greedy">
+                        <div class="isi-radio">
+                            <strong>Otomatis (Greedy)</strong>
+                            <span>Urutkan ke yang terdekat</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Tombol aksi utama -->
+            <div class="grup-tombol-aksi">
+                <button id="tombol-hitung" class="tombol-utama" type="button">Hitung Rute</button>
+                <button id="tombol-reset" class="tombol-sekunder" type="button">Reset</button>
+            </div>
+
+            <!-- Kotak pesan peringatan jika input belum lengkap -->
+            <div id="kotak-pesan" class="kotak-pesan tersembunyi"></div>
+
+            <!-- Kartu hasil rute (disembunyikan sebelum dihitung) -->
+            <section id="kartu-hasil" class="kartu tersembunyi">
+                <h2>Ringkasan Rute</h2>
+
+                <div class="label-kecil">Urutan Kunjungan</div>
+                <div id="wadah-chip-urutan" class="wadah-chip"></div>
+
+                <div class="label-kecil jarak-atas">Detail Perjalanan</div>
+                <div id="daftar-ruas" class="daftar-ruas"></div>
+
+                <div class="kotak-total">
+                    <div class="total-kiri">
+                        <svg class="ikon-bulan-kecil" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                            <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+                        </svg>
+                        <span class="label-total">Total Jarak</span>
+                    </div>
+                    <div id="angka-total-jarak" class="angka-total">0 m</div>
+                </div>
+
+                <p id="teks-perbandingan" class="teks-perbandingan"></p>
+            </section>
+
+            <!-- Kartu penelusuran jaringan (BFS, DFS, Pohon) -->
+            <section class="kartu">
+                <h2>Eksplorasi Jaringan</h2>
+
+                <div class="grup-tombol-belajar">
+                    <button id="tombol-bfs" class="tombol-belajar" type="button">BFS</button>
+                    <button id="tombol-dfs" class="tombol-belajar" type="button">DFS</button>
+                    <button id="tombol-pohon" class="tombol-belajar" type="button">Pohon</button>
+                </div>
+
+                <!-- Output teks urutan BFS/DFS atau pohon berindentasi -->
+                <div id="hasil-belajar" class="hasil-belajar tersembunyi">
+                    <div id="judul-belajar" class="judul-belajar"></div>
+                    <div id="isi-belajar" class="isi-belajar"></div>
+                </div>
             </section>
         </aside>
 
-        <!-- Area peta memenuhi sisa layar di sebelah kanan -->
+        <!-- Area peta berbingkai di sebelah kanan -->
         <main class="area-peta">
-            <div id="peta"></div>
+            <div class="bingkai-peta">
+                <div id="peta"></div>
+
+                <!-- Hiasan shape bulan sabit halus di pojok kiri atas bingkai peta -->
+                <div class="lencana-bulan-peta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+                    </svg>
+                    <span>ITS Sukolilo</span>
+                </div>
+
+                <!-- Legenda ringkas mengambang di pojok kanan bawah peta -->
+                <div class="legenda-mengambang">
+                    <div class="item-legenda-peta"><span class="titik-kecil biasa"></span> Lokasi</div>
+                    <div class="item-legenda-peta"><span class="titik-kecil awal">S</span> Awal</div>
+                    <div class="item-legenda-peta"><span class="titik-kecil tujuan">1</span> Tujuan</div>
+                    <div class="item-legenda-peta"><span class="titik-kecil belajar">1</span> Penelusuran</div>
+                </div>
+            </div>
         </main>
 
     </div>

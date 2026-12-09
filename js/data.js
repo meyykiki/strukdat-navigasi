@@ -6,92 +6,104 @@
  *   Harap diverifikasi ulang menggunakan Google Maps atau OpenStreetMap.
  * - Setiap lokasi memiliki "id" unik sebagai pengenal dalam graph.
  * - Panjang jalan tidak ditulis manual karena akan dihitung otomatis
- *   dari koordinat memakai rumus Haversine pada Tahap 2.
+ *   dari koordinat memakai rumus Haversine pada algoritma.js.
  */
 
 // Titik tengah peta saat aplikasi pertama kali dibuka (area tengah ITS)
-const KOORDINAT_PUSAT_ITS = [-7.2820, 112.7938];
-const ZOOM_AWAL = 16;
+const KOORDINAT_PUSAT_ITS = [-7.2830, 112.7943];
+const ZOOM_AWAL = 15;
 
-// Daftar 13 lokasi (simpul/node dalam Graph)
+// Daftar 15 lokasi (simpul/node dalam Graph)
 const DAFTAR_LOKASI = [
     {
-        id: "taman_alumni",
-        nama: "Taman Alumni",
-        lat: -7.2804,
-        lng: 112.7932
-    },
-    {
         id: "bundaran_its",
-        nama: "Area Bundaran ITS",
-        lat: -7.2793,
-        lng: 112.7905
+        nama: "Bundaran ITS",
+        lat: -7.279207,
+        lng: 112.790461
     },
     {
-        id: "graha",
-        nama: "Graha Sepuluh Nopember",
-        lat: -7.2769,
-        lng: 112.7916
+        id: "teknik_lingkungan",
+        nama: "Departemen Teknik Lingkungan ITS",
+        lat: -7.279876,
+        lng: 112.792218
     },
     {
-        id: "scc",
-        nama: "Student Community Center (SCC) / Gedung PKM",
-        lat: -7.2788,
-        lng: 112.7929
+        id: "taman_alumni",
+        nama: "Taman Alumni ITS",
+        lat: -7.280633,
+        lng: 112.792061
     },
     {
-        id: "rektorat",
-        nama: "Rektorat",
-        lat: -7.2816,
-        lng: 112.7938
-    },
-    {
-        id: "masjid",
-        nama: "Masjid Manarul Ilmi ITS",
-        lat: -7.2824,
-        lng: 112.7928
-    },
-    {
-        id: "perpus",
-        nama: "Perpustakaan",
-        lat: -7.2816,
-        lng: 112.7957
-    },
-    {
-        id: "tower2",
-        nama: "Tower 2 (ITS Tower 2)",
-        lat: -7.2803,
-        lng: 112.7967
-    },
-    {
-        id: "kantin",
-        nama: "Kantin Pusat",
-        lat: -7.2837,
-        lng: 112.7941
-    },
-    {
-        id: "tower1",
-        nama: "Tower 1 (Gedung Menara Sains)",
-        lat: -7.2851,
-        lng: 112.7950
-    },
-    {
-        id: "elektro",
-        nama: "Departemen Teknik Elektro",
-        lat: -7.2842,
-        lng: 112.7966
-    },
-    {
-        id: "robotika",
-        nama: "Pusat Robotika ITS",
-        lat: -7.2861,
-        lng: 112.7930
+        id: "depot_jone",
+        nama: "Depot J-One",
+        lat: -7.287378,
+        lng: 112.794540
     },
     {
         id: "asrama",
         nama: "Asrama Mahasiswa ITS",
-        lat: -7.2882,
-        lng: 112.7927
+        lat: -7.288077,
+        lng: 112.792694
+    },
+    {
+        id: "vokasi",
+        nama: "Vokasi ITS",
+        lat: -7.278587,
+        lng: 112.791609
+    },
+    {
+        id: "perpus",
+        nama: "Perpustakaan ITS",
+        lat: -7.281384,
+        lng: 112.795665
+    },
+    {
+        id: "rektorat",
+        nama: "Rektorat",
+        lat: -7.281325,
+        lng: 112.794279
+    },
+    {
+        id: "robotika",
+        nama: "ITS Robotic Center",
+        lat: -7.277555,
+        lng: 112.797446
+    },
+    {
+        id: "dkv",
+        nama: "DKV ITS",
+        lat: -7.278280,
+        lng: 112.796978
+    },
+    {
+        id: "tower2",
+        nama: "Gedung Tower 2 ITS",
+        lat: -7.285059,
+        lng: 112.795310
+    },
+    {
+        id: "masjid",
+        nama: "Masjid Manarul Ilmi ITS",
+        lat: -7.282344,
+        lng: 112.793056
+    },
+    {
+        id: "kantin",
+        nama: "Kantin Pusat ITS",
+        lat: -7.283843,
+        lng: 112.793980
+    },
+    {
+        id: "sistem_informasi",
+        nama: "Departemen Sistem Informasi ITS",
+        lat: -7.279838,
+        lng: 112.796909
+    },
+    {
+        id: "ikoma",
+        nama: "Co-Working Space IKOMA ITS",
+        lat: -7.286721,
+        lng: 112.793873
     }
 ];
 
@@ -99,27 +111,30 @@ const DAFTAR_LOKASI = [
 // Sengaja tidak semua lokasi dihubungkan langsung agar algoritma pencarian rute
 // terpendek (Dijkstra) benar-benar mencari jalur terbaik melewati node perantara.
 const DAFTAR_JALAN = [
-    ["bundaran_its", "graha"],
     ["bundaran_its", "taman_alumni"],
     ["bundaran_its", "masjid"],
-    ["graha", "scc"],
-    ["scc", "taman_alumni"],
-    ["scc", "tower2"],
+    ["bundaran_its", "vokasi"],
+    ["taman_alumni", "vokasi"],
     ["taman_alumni", "rektorat"],
     ["taman_alumni", "masjid"],
+    ["vokasi", "tower2"],
     ["rektorat", "perpus"],
     ["rektorat", "masjid"],
     ["rektorat", "kantin"],
     ["perpus", "tower2"],
-    ["perpus", "elektro"],
+    ["perpus", "teknik_lingkungan"],
     ["perpus", "kantin"],
-    ["tower2", "elektro"],
+    ["tower2", "sistem_informasi"],
+    ["teknik_lingkungan", "sistem_informasi"],
+    ["teknik_lingkungan", "kantin"],
+    ["teknik_lingkungan", "depot_jone"],
     ["masjid", "kantin"],
-    ["masjid", "robotika"],
-    ["kantin", "tower1"],
-    ["kantin", "elektro"],
-    ["tower1", "elektro"],
-    ["tower1", "robotika"],
+    ["masjid", "dkv"],
+    ["dkv", "kantin"],
+    ["dkv", "robotika"],
+    ["kantin", "ikoma"],
+    ["robotika", "ikoma"],
     ["robotika", "asrama"],
-    ["tower1", "asrama"]
+    ["ikoma", "depot_jone"],
+    ["asrama", "depot_jone"]
 ];
