@@ -10,25 +10,11 @@ Pengguna dapat memilih **1 titik awal** dan **beberapa titik tujuan** di peta, l
 
 > **Placeholder Video Demo:** Ganti tautan di bawah ini dengan link video demo (YouTube, Google Drive, atau file video lokal) sebelum pengumpulan/presentasi.
 
-- **Link Video Demo:** `[Tonton Video Demo ITS MAPS](LINK_VIDEO_DEMO_DI_SINI)`
-- **Durasi / Catatan:** `<!-- Isi durasi atau ringkasan alur demo di sini, misal: 03:00 - Demo pilih titik, bandingkan mode Sesuai Urutan vs Greedy, animasi kendaraan, dan BFS/DFS/Tree -->`
-
-<!--
-Jika ingin menyematkan file video lokal di repo GitHub/lokal, simpan file ke folder assets/ lalu ganti komentar ini dengan:
-![Demo ITS MAPS](assets/demo-its-maps.mp4)
--->
-
----
-
-## Screenshot Aplikasi
-
-> **Placeholder Screenshot:** Simpan gambar hasil tangkapan layar ke folder `assets/` (atau sesuaikan path-nya) lalu ganti path di bawah ini.
-
-**Tampilan Utama Dan Video Demo**
-1. Foto Tampilan web
-aset/foto.png
-2. Video Demo
-aset/video.mp4
+- **Video Demo & Foto Web** 
+1. Video Demo
+   - aset/video.mp4
+2. Foto Web
+   - aset/foto.png
 ---
 
 ## Fitur Utama
