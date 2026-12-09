@@ -8,7 +8,6 @@ Pengguna dapat memilih **1 titik awal** dan **beberapa titik tujuan** di peta, l
 
 ## Video Demo
 
-> **Placeholder Video Demo:** Ganti tautan di bawah ini dengan link video demo (YouTube, Google Drive, atau file video lokal) sebelum pengumpulan/presentasi.
 
 - **Video Demo & Foto Web** 
 1. Video Demo
