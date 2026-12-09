@@ -67,60 +67,33 @@ body {
     border-radius: 999px;
 }
 
-/* Header langit malam dengan siluet bulan sabit alami */
+/* Header aplikasi */
 .header-tema {
-    position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 16px;
+    padding: 15px 16px;
     border-radius: 14px;
     background: linear-gradient(145deg, #172036, #0f1626);
     border: 1px solid rgba(253, 230, 138, 0.18);
     box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35);
 }
 
-.dekorasi-bulan-header {
-    position: absolute;
-    right: -4px;
-    top: -6px;
-    width: 118px;
-    height: 78px;
-    pointer-events: none;
-}
-
 .merek-aplikasi {
-    position: relative;
-    z-index: 1;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.ikon-bulan {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: rgba(253, 230, 138, 0.12);
-    border: 1px solid rgba(253, 230, 138, 0.28);
-    color: var(--cahaya-bulan);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .header-tema h1 {
-    font-size: 1.04rem;
+    font-size: 1.06rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--teks-utama);
 }
 
 .lencana-wilayah {
-    position: relative;
-    z-index: 1;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -149,21 +122,6 @@ body {
     margin-bottom: 10px;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(226, 232, 240, 0.08);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* Shape bulan sabit mungil di depan setiap judul kartu */
-.kartu h2::before {
-    content: "";
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background-color: transparent;
-    box-shadow: -3px 1.5px 0 0 var(--cahaya-bulan);
-    margin-left: 3px;
-    flex-shrink: 0;
 }
 
 .blok-pilihan {
@@ -474,16 +432,6 @@ body {
     align-items: center;
     background-color: #0e1422;
     border: 1px solid rgba(253, 230, 138, 0.25);
-}
-
-.total-kiri {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.ikon-bulan-kecil {
-    color: var(--cahaya-bulan);
 }
 
 .label-total {

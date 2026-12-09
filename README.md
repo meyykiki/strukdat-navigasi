@@ -1,6 +1,6 @@
-# ITS MAPS — Aplikasi Navigasi Multi Tujuan Kampus ITS
+# ITS MAPS
 
-**ITS MAPS** adalah aplikasi web navigasi multi-tujuan di area Kampus ITS Sukolilo, Surabaya, yang dibuat untuk **Proyek 2** mata kuliah **Struktur Data dan Analisa Algoritma (EC234303)**.
+**ITS MAPS** adalah aplikasi web navigasi multi-tujuan di area Kampus ITS Sukolilo, Surabaya, yang dibuat untuk **Proyek 2** mata kuliah **Struktur Data dan Analisa Algoritma**.
 
 Pengguna dapat memilih **1 titik awal** dan **beberapa titik tujuan** di peta, lalu aplikasi menghitung rute terpendek melewati jaringan jalan kampus secara mandiri menggunakan algoritma **Dijkstra** dan **Greedy** (tanpa API routing eksternal).
 
@@ -26,11 +26,8 @@ Jika ingin menyematkan file video lokal di repo GitHub/lokal, simpan file ke fol
 
 | Tampilan Utama & Peta | Hasil Rute & Perbandingan |
 |---|---|
-| `![Tampilan Utama](assets/screenshot-utama.png)` | `![Hasil Rute](assets/screenshot-rute.png)` |
+| `![Tampilan Utama](assets/utama.png)` | `![Hasil Rute](assets/rute.png)` |
 
-| Eksplorasi BFS / DFS / Pohon | Tampilan Mobile |
-|---|---|
-| `![Eksplorasi Jaringan](assets/screenshot-pohon.png)` | `![Tampilan HP](assets/screenshot-mobile.png)` |
 
 ---
 
@@ -106,19 +103,6 @@ Seluruh algoritma ditulis di `js/algoritma.js` dengan gaya prosedural sederhana 
 7. **Mode Rute: Sesuai Urutan & Greedy (`ruteSesuaiUrutan`, `ruteGreedy`)**
    - `ruteSesuaiUrutan`: Memanggil `dijkstra()` berurutan dari `awal → tujuan[0] → tujuan[1] → ...`.
    - `ruteGreedy`: Menerapkan strategi *Nearest Neighbor* — pada setiap langkah, menghitung jarak **lewat jalan (hasil Dijkstra)** ke seluruh tujuan yang tersisa, lalu memilih tujuan dengan jarak paling kecil hingga semua tujuan habis dikunjungi.
-
----
-
-## Kaitan dengan Materi EAS (EC234303)
-
-| Materi EAS | Implementasi di ITS MAPS | Fungsi Terkait |
-|---|---|---|
-| **Graph** | Peta kampus dimodelkan sebagai *undirected weighted graph* memakai **Adjacency List** (15 simpul lokasi & 26 sisi jalan berbobot jarak Haversine). | `buatGraph`, `hitungJarakMeter` |
-| **Tree** | Hasil penelusuran BFS membentuk *Spanning Tree* dengan relasi *parent-child* (`induk` & `anak`) yang ditampilkan sebagai pohon berindentasi. | `buatPohon` |
-| **BFS (Breadth-First Search)** | Menelusuri tetangga lapis demi lapis dengan **Queue**, dipakai untuk cek ketercapaian rute, pembentuk Tree, dan visualisasi langkah demi langkah. | `bfs`, `semuaTerhubung`, `buatPohon` |
-| **DFS (Depth-First Search)** | Menelusuri cabang hingga mentok dengan **Rekursi** untuk membandingkan pola kunjungan terhadap BFS secara visual. | `dfs` |
-| **Dijkstra** | Algoritma *Single-Source Shortest Path* untuk menemukan jalur jalan terpendek antar dua lokasi di tiap ruas perjalanan. | `dijkstra` |
-| **Greedy** | Strategi *Nearest Neighbor* pada mode **Otomatis (Greedy)** yang selalu mengambil pilihan lokal terdekat di setiap langkah. | `ruteGreedy` |
 
 ---
 
