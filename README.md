@@ -12,9 +12,16 @@ Pengguna dapat memilih **1 titik awal** dan **beberapa titik tujuan** di peta, l
 
 - **Video Demo & Foto Web** 
 1. Video Demo
-   - aset/video.mp4
+   
+
+https://github.com/user-attachments/assets/48c4a7d2-dcdb-4479-9f6d-21a5f2128c17
+
+
+
+
 2. Foto Web
-   - aset/foto.png
+   <img width="948" height="428" alt="foto" src="https://github.com/user-attachments/assets/d08c54fb-9dff-4b1f-914d-26d32666cc89" />
+
 ---
 
 ## Fitur Utama
