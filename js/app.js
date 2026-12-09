@@ -1,17 +1,4 @@
-/*
- * FILE INTERAKSI & TAMPILAN PETA (app.js)
- *
- * Menghubungkan data (data.js) dan algoritma (algoritma.js) dengan tampilan web:
- * - Inisialisasi peta Leaflet & OpenStreetMap
- * - Klik marker untuk memilih titik awal dan daftar tujuan
- * - Menghitung dan menggambar rute berwarna (Sesuai Urutan / Greedy)
- * - Mode Belajar: animasi penelusuran BFS, DFS, dan tampilan Pohon (Tree)
- * - Animasi ikon kendaraan bergerak di sepanjang rute
- */
 
-// ============================================================================
-// 1. INISIALISASI PETA & GRAPH
-// ============================================================================
 const peta = L.map("peta").setView(KOORDINAT_PUSAT_ITS, ZOOM_AWAL);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -19,10 +6,10 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap contributors"
 }).addTo(peta);
 
-// Bangun adjacency list sekali di awal dari data lokasi dan jalan
+
 const graphKampus = buatGraph(DAFTAR_LOKASI, DAFTAR_JALAN);
 
-// Daftar warna kontras untuk membedakan tiap ruas rute di peta dan panel
+
 const WARNA_RUAS = [
     "#f97316", // Oren
     "#c026d3", // Magenta
@@ -34,25 +21,23 @@ const WARNA_RUAS = [
     "#0ea5e9"  // Biru langit
 ];
 
-// Variabel status aplikasi
+
 let titikAwal = null;
 let daftarTujuan = [];
 let modeRute = "urut";
 let hasilRuteSaatIni = null;
 
-// Penyimpanan objek Leaflet agar mudah diperbarui atau dihapus
+
 const daftarMarker = {};
 let daftarGarisRute = [];
 
-// Status untuk Mode Belajar (BFS/DFS) dan animasi kendaraan
+
 let urutanBelajarAktif = {};
 let timerBelajar = null;
 let timerKendaraan = null;
 let markerKendaraan = null;
 
-// ============================================================================
-// 2. FUNGSI BANTU UMUM
-// ============================================================================
+
 function cariLokasiById(idDicari) {
     for (let i = 0; i < DAFTAR_LOKASI.length; i++) {
         if (DAFTAR_LOKASI[i].id === idDicari) {
@@ -63,7 +48,7 @@ function cariLokasiById(idDicari) {
 }
 
 function formatJarak(meter) {
-    // Tampilkan format ribuan titik agar mudah dibaca (contoh: 1.250 m)
+    
     return meter.toLocaleString("id-ID") + " m";
 }
 
@@ -79,9 +64,7 @@ function sembunyikanPesan() {
     kotak.classList.add("tersembunyi");
 }
 
-// ============================================================================
-// 3. MENGGAMBAR JALAN & MARKER DI PETA
-// ============================================================================
+
 function gambarSemuaJalan() {
     for (let i = 0; i < DAFTAR_JALAN.length; i++) {
         const pasangan = DAFTAR_JALAN[i];
@@ -138,8 +121,7 @@ function cariUrutanKunjunganAktual(idLokasi) {
         return -1;
     }
 
-    // Indeks 0 pada hasilRuteSaatIni.urutan adalah titik awal ("S"),
-    // sehingga tujuan dimulai dari indeks 1
+    
     for (let i = 1; i < hasilRuteSaatIni.urutan.length; i++) {
         if (hasilRuteSaatIni.urutan[i] === idLokasi) {
             return i;
@@ -215,9 +197,7 @@ function gambarSemuaMarker() {
     }
 }
 
-// ============================================================================
-// 4. INTERAKSI PILIH TITIK & PANEL KIRI
-// ============================================================================
+
 function tanganiKlikMarker(idLokasi) {
     hentikanAnimasiBelajar();
     hapusRuteDiPeta();
@@ -317,9 +297,7 @@ function perbaruiPanelPilihan() {
     }
 }
 
-// ============================================================================
-// 5. MENGGAMBAR RUTE, MENAMPILKAN HASIL, & PERBANDINGAN MODE
-// ============================================================================
+
 function hapusRuteDiPeta() {
     hentikanAnimasiKendaraan();
 
@@ -526,16 +504,14 @@ function hitungRute() {
 
     hasilRuteSaatIni = hasilDipilih;
 
-    // Perbarui nomor marker agar sesuai urutan kunjungan sebenarnya, lalu gambar rute & kendaraan
+
     perbaruiSemuaIkonMarker();
     gambarRuteDiPeta(hasilDipilih);
     tampilkanPanelHasil(hasilDipilih, hasilUrut, hasilGreedy);
     mulaiAnimasiKendaraan(hasilDipilih);
 }
 
-// ============================================================================
-// 6. TAHAP 9: ANIMASI KENDARAAN DI SEPANJANG RUTE
-// ============================================================================
+
 function hentikanAnimasiKendaraan() {
     if (timerKendaraan !== null) {
         clearInterval(timerKendaraan);
@@ -550,7 +526,7 @@ function hentikanAnimasiKendaraan() {
 function mulaiAnimasiKendaraan(hasilRute) {
     hentikanAnimasiKendaraan();
 
-    // Gabungkan semua titik koordinat jalur dari ruas pertama sampai terakhir
+    
     const titikJalur = [];
     for (let i = 0; i < hasilRute.ruas.length; i++) {
         const jalurRuas = hasilRute.ruas[i].jalur;
@@ -617,9 +593,7 @@ function mulaiAnimasiKendaraan(hasilRute) {
     }, 30);
 }
 
-// ============================================================================
-// 7. MODE BELAJAR: ANIMASI BFS, DFS, DAN POHON (TREE)
-// ============================================================================
+
 function hentikanAnimasiBelajar() {
     if (timerBelajar !== null) {
         clearInterval(timerBelajar);
@@ -629,7 +603,7 @@ function hentikanAnimasiBelajar() {
 }
 
 function ambilTitikMulaiBelajar() {
-    // Sesuai kesepakatan: jika titik awal belum dipilih, gunakan Taman Alumni sebagai default
+    
     if (titikAwal !== null) {
         return { id: titikAwal, pakaiDefault: false };
     }
@@ -678,7 +652,7 @@ function jalankanAnimasiPenelusuran(jenis) {
         langkah = langkah + 1;
     }
 
-    // Jalankan langkah pertama langsung tanpa menunggu jeda awal
+    
     prosesLangkahBerikutnya();
     timerBelajar = setInterval(prosesLangkahBerikutnya, 550);
 }
@@ -693,7 +667,7 @@ function tampilkanPohonBFS() {
 
     const barisTeks = [];
 
-    // Fungsi rekursif untuk menyusun teks pohon berindentasi yang mudah dibaca
+    
     function susunBarisPohon(idSimpul, awalan, apakahTerakhir, apakahAkar) {
         const dataLokasi = cariLokasiById(idSimpul);
         const simpul = pohon.simpul[idSimpul];
@@ -728,9 +702,7 @@ function tampilkanPohonBFS() {
     kotakHasil.classList.remove("tersembunyi");
 }
 
-// ============================================================================
-// 8. RESET & PENDAFTARAN EVENT TOMBOL PANEL
-// ============================================================================
+
 function resetAplikasi() {
     hentikanAnimasiBelajar();
     hapusRuteDiPeta();
@@ -776,7 +748,7 @@ function pasangEventPanel() {
     document.getElementById("tombol-pohon").addEventListener("click", tampilkanPohonBFS);
 }
 
-// Jalankan aplikasi saat halaman selesai dimuat
+
 gambarSemuaJalan();
 gambarSemuaMarker();
 perbaruiPanelPilihan();

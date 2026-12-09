@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITS MAPS</title>
 
-    <!-- CSS resmi Leaflet 1.9.4 dari CDN jsdelivr untuk merender komponen peta -->
+    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
 
-    <!-- CSS buatan sendiri untuk tampilan malam berbulan yang natural dan responsif HP -->
+    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Pembungkus utama agar panel kiri dan area peta berdampingan -->
+    
     <div class="wadah-utama">
 
-        <!-- Panel kontrol di sebelah kiri -->
+        
         <aside id="panel-kiri" class="panel-kiri">
             <header class="header-tema">
                 <div class="merek-aplikasi">
@@ -24,7 +24,7 @@
                 <span class="lencana-wilayah">Sukolilo</span>
             </header>
 
-            <!-- Kartu pilihan titik perjalanan -->
+            
             <section class="kartu">
                 <h2>Titik Perjalanan</h2>
 
@@ -43,7 +43,7 @@
                 </div>
             </section>
 
-            <!-- Kartu pilihan metode rute -->
+        
             <section class="kartu">
                 <h2>Mode Rute</h2>
                 <div class="daftar-mode">
@@ -65,16 +65,16 @@
                 </div>
             </section>
 
-            <!-- Tombol aksi utama -->
+            
             <div class="grup-tombol-aksi">
                 <button id="tombol-hitung" class="tombol-utama" type="button">Hitung Rute</button>
                 <button id="tombol-reset" class="tombol-sekunder" type="button">Reset</button>
             </div>
 
-            <!-- Kotak pesan peringatan jika input belum lengkap -->
+            
             <div id="kotak-pesan" class="kotak-pesan tersembunyi"></div>
 
-            <!-- Kartu hasil rute (disembunyikan sebelum dihitung) -->
+            
             <section id="kartu-hasil" class="kartu tersembunyi">
                 <h2>Ringkasan Rute</h2>
 
@@ -92,7 +92,7 @@
                 <p id="teks-perbandingan" class="teks-perbandingan"></p>
             </section>
 
-            <!-- Kartu penelusuran jaringan (BFS, DFS, Pohon) -->
+            
             <section class="kartu">
                 <h2>Eksplorasi Jaringan</h2>
 
@@ -102,7 +102,7 @@
                     <button id="tombol-pohon" class="tombol-belajar" type="button">Pohon</button>
                 </div>
 
-                <!-- Output teks urutan BFS/DFS atau pohon berindentasi -->
+                
                 <div id="hasil-belajar" class="hasil-belajar tersembunyi">
                     <div id="judul-belajar" class="judul-belajar"></div>
                     <div id="isi-belajar" class="isi-belajar"></div>
@@ -110,17 +110,17 @@
             </section>
         </aside>
 
-        <!-- Area peta berbingkai di sebelah kanan -->
+        
         <main class="area-peta">
             <div class="bingkai-peta">
                 <div id="peta"></div>
 
-                <!-- Lencana lokasi di pojok kanan atas bingkai peta -->
+                
                 <div class="lencana-bulan-peta" aria-hidden="true">
                     <span>ITS Sukolilo</span>
                 </div>
 
-                <!-- Legenda ringkas mengambang di pojok kanan bawah peta -->
+                
                 <div class="legenda-mengambang">
                     <div class="item-legenda-peta"><span class="titik-kecil biasa"></span> Lokasi</div>
                     <div class="item-legenda-peta"><span class="titik-kecil awal">S</span> Awal</div>
@@ -132,7 +132,7 @@
 
     </div>
 
-    <!-- Urutan script WAJIB: leaflet -> data.js -> algoritma.js -> app.js -->
+    
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
     <script src="js/data.js"></script>
     <script src="js/algoritma.js"></script>

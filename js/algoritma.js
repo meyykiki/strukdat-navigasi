@@ -1,19 +1,4 @@
-/*
- * FILE ALGORITMA (algoritma.js)
- *
- * Berisi seluruh logika struktur data & algoritma murni:
- * 1. hitungJarakMeter()  -> Rumus Haversine (jarak dua koordinat di bumi)
- * 2. buatGraph()         -> Mengubah daftar lokasi & jalan menjadi Adjacency List
- * 3. bfs()               -> Breadth-First Search menggunakan Queue (antrean)
- * 4. dfs()               -> Depth-First Search menggunakan Rekursi
- * 5. semuaTerhubung()    -> Mengecek ketercapaian semua tujuan memakai BFS
- * 6. dijkstra()          -> Mencari rute terpendek antar dua titik (tanpa heap)
- * 7. buatPohon()         -> Membentuk struktur Tree dari hasil BFS
- * 8. ruteSesuaiUrutan()  -> Multi-tujuan sesuai urutan input pengguna
- * 9. ruteGreedy()        -> Multi-tujuan otomatis (Nearest Neighbor lewat jalan)
- *
- * Catatan: Tidak ada kode tampilan (HTML/DOM/Leaflet) di dalam file ini.
- */
+
 
 // Fungsi bantu internal untuk mencari data lokasi berdasarkan id-nya
 function cariDataLokasi(daftarLokasi, idDicari) {
@@ -25,11 +10,9 @@ function cariDataLokasi(daftarLokasi, idDicari) {
     return null;
 }
 
-// ============================================================================
-// 1. RUMUS HAVERSINE: Menghitung jarak antara dua koordinat (dalam meter)
-// ============================================================================
+
 function hitungJarakMeter(lat1, lng1, lat2, lng2) {
-    // Langkah 1: Tetapkan jari-jari rata-rata bumi dalam meter (6.371 km)
+    
     const jariJariBumi = 6371000;
 
     // Langkah 2: Ubah selisih lintang dan bujur dari derajat ke radian
@@ -55,9 +38,7 @@ function hitungJarakMeter(lat1, lng1, lat2, lng2) {
     return Math.round(jarak);
 }
 
-// ============================================================================
-// 2. MEMBUAT GRAPH (ADJACENCY LIST)
-// ============================================================================
+
 function buatGraph(daftarLokasi, daftarJalan) {
     const graph = {};
 
@@ -91,9 +72,7 @@ function buatGraph(daftarLokasi, daftarJalan) {
     return graph;
 }
 
-// ============================================================================
-// 3. BFS (BREADTH-FIRST SEARCH) MENGGUNAKAN QUEUE
-// ============================================================================
+
 function bfs(graph, asal) {
     // Jika titik asal tidak ada di graph, kembalikan array kosong
     if (!graph[asal]) {
@@ -130,9 +109,8 @@ function bfs(graph, asal) {
     return urutanKunjungan;
 }
 
-// ============================================================================
-// 4. DFS (DEPTH-FIRST SEARCH) MENGGUNAKAN REKURSI
-// ============================================================================
+
+
 function dfs(graph, asal) {
     if (!graph[asal]) {
         return [];
@@ -141,9 +119,9 @@ function dfs(graph, asal) {
     const urutanKunjungan = [];
     const sudahDikunjungi = {};
 
-    // Fungsi rekursif untuk menelusuri satu cabang sampai mentok sebelum mundur
+    
     function telusuri(nodeSekarang) {
-        // Langkah 1: Catat dan tandai node yang sedang dikunjungi
+        
         sudahDikunjungi[nodeSekarang] = true;
         urutanKunjungan.push(nodeSekarang);
 
@@ -164,9 +142,7 @@ function dfs(graph, asal) {
     return urutanKunjungan;
 }
 
-// ============================================================================
-// 5. CEK KETERHUBUNGAN SEMUA TUJUAN DENGAN BFS
-// ============================================================================
+
 function semuaTerhubung(graph, asal, daftarTujuan) {
     // Langkah 1: Jalankan BFS dari titik awal untuk mendapat semua node yang bisa dicapai
     const bisaDicapai = bfs(graph, asal);
@@ -192,9 +168,7 @@ function semuaTerhubung(graph, asal, daftarTujuan) {
     return true;
 }
 
-// ============================================================================
-// 6. ALGORITMA DIJKSTRA SEDERHANA (TANPA HEAP)
-// ============================================================================
+
 function dijkstra(graph, asal, tujuan) {
     // Jika asal dan tujuan sama, jaraknya 0 dan jalurnya hanya titik itu sendiri
     if (asal === tujuan) {
@@ -268,7 +242,7 @@ function dijkstra(graph, asal, tujuan) {
         penelusur = sebelumnya[penelusur];
     }
 
-    // Balikkan urutannya agar menjadi dari asal -> tujuan
+    
     const jalur = [];
     for (let i = jalurTerbalik.length - 1; i >= 0; i--) {
         jalur.push(jalurTerbalik[i]);
@@ -280,20 +254,18 @@ function dijkstra(graph, asal, tujuan) {
     };
 }
 
-// ============================================================================
-// 7. MEMBANGUN STRUKTUR TREE DARI HASIL BFS
-// ============================================================================
+
 function buatPohon(graph, asal) {
     if (!graph[asal]) {
         return { akar: null, simpul: {} };
     }
 
-    // Langkah 1: Siapkan wadah simpul pohon dan antrean BFS
+    
     const simpul = {};
     const antrean = [];
     const sudahDikunjungi = {};
 
-    // Langkah 2: Jadikan titik awal sebagai akar (root) pohon yang tidak punya induk
+    
     simpul[asal] = {
         id: asal,
         induk: null,
@@ -302,8 +274,7 @@ function buatPohon(graph, asal) {
     sudahDikunjungi[asal] = true;
     antrean.push(asal);
 
-    // Langkah 3: Jalankan BFS; setiap node baru yang ditemukan dicatat sebagai anak
-    // dari node yang pertama kali menemukannya
+    
     while (antrean.length > 0) {
         const indukSekarang = antrean.shift();
         const daftarTetangga = graph[indukSekarang];
@@ -334,9 +305,7 @@ function buatPohon(graph, asal) {
     };
 }
 
-// ============================================================================
-// 8. FITUR WAJIB 1: RUTE SESUAI URUTAN INPUT
-// ============================================================================
+
 function ruteSesuaiUrutan(graph, asal, daftarTujuan) {
     const urutan = [asal];
     const ruas = [];
@@ -373,11 +342,9 @@ function ruteSesuaiUrutan(graph, asal, daftarTujuan) {
     };
 }
 
-// ============================================================================
-// 9. FITUR WAJIB 2: RUTE OTOMATIS (GREEDY / NEAREST NEIGHBOR)
-// ============================================================================
+
 function ruteGreedy(graph, asal, daftarTujuan) {
-    // Langkah 1: Salin daftar tujuan ke array sementara agar daftar asli tidak ikut berubah
+    
     const belumDikunjungi = [];
     for (let i = 0; i < daftarTujuan.length; i++) {
         belumDikunjungi.push(daftarTujuan[i]);
@@ -388,8 +355,7 @@ function ruteGreedy(graph, asal, daftarTujuan) {
     let total = 0;
     let posisiSekarang = asal;
 
-    // Langkah 2: Selama masih ada tujuan yang belum dikunjungi,
-    // selalu pilih tujuan yang jarak LEWAT JALAN-nya (Dijkstra) paling dekat
+    
     while (belumDikunjungi.length > 0) {
         let indeksTerbaik = -1;
         let hasilTerbaik = null;
@@ -404,12 +370,12 @@ function ruteGreedy(graph, asal, daftarTujuan) {
             }
         }
 
-        // Jika tidak ada jalan yang bisa ditempuh, hentikan
+        
         if (hasilTerbaik === null || hasilTerbaik.jarak === Infinity) {
             return { urutan: [], ruas: [], total: Infinity };
         }
 
-        // Langkah 3: Catat tujuan terdekat yang terpilih sebagai ruas berikutnya
+        
         const tujuanTerpilih = belumDikunjungi[indeksTerbaik];
         urutan.push(tujuanTerpilih);
         ruas.push({
@@ -422,7 +388,7 @@ function ruteGreedy(graph, asal, daftarTujuan) {
         total = total + hasilTerbaik.jarak;
         posisiSekarang = tujuanTerpilih;
 
-        // Langkah 4: Hapus tujuan yang sudah dikunjungi dari daftar sisa
+        
         belumDikunjungi.splice(indeksTerbaik, 1);
     }
 

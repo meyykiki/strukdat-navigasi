@@ -1,19 +1,10 @@
-/*
- * DATA LOKASI (NODE) DAN JALAN (EDGE) KAMPUS ITS SUKOLILO
- *
- * Catatan penting:
- * - Koordinat di bawah ini adalah perkiraan awal area kampus ITS Sukolilo.
- *   Harap diverifikasi ulang menggunakan Google Maps atau OpenStreetMap.
- * - Setiap lokasi memiliki "id" unik sebagai pengenal dalam graph.
- * - Panjang jalan tidak ditulis manual karena akan dihitung otomatis
- *   dari koordinat memakai rumus Haversine pada algoritma.js.
- */
 
-// Titik tengah peta saat aplikasi pertama kali dibuka (area tengah ITS)
-const KOORDINAT_PUSAT_ITS = [-7.2830, 112.7943];
+
+
+const KOORDINAT_PUSAT_ITS = [-7.280633, 112.792061];
 const ZOOM_AWAL = 15;
 
-// Daftar 15 lokasi (simpul/node dalam Graph)
+
 const DAFTAR_LOKASI = [
     {
         id: "bundaran_its",
@@ -107,9 +98,7 @@ const DAFTAR_LOKASI = [
     }
 ];
 
-// Daftar jalan dua arah (sisi/edge dalam Graph) sebagai pasangan id lokasi.
-// Sengaja tidak semua lokasi dihubungkan langsung agar algoritma pencarian rute
-// terpendek (Dijkstra) benar-benar mencari jalur terbaik melewati node perantara.
+
 const DAFTAR_JALAN = [
     ["bundaran_its", "taman_alumni"],
     ["bundaran_its", "masjid"],
