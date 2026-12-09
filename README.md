@@ -24,11 +24,11 @@ Jika ingin menyematkan file video lokal di repo GitHub/lokal, simpan file ke fol
 
 > **Placeholder Screenshot:** Simpan gambar hasil tangkapan layar ke folder `assets/` (atau sesuaikan path-nya) lalu ganti path di bawah ini.
 
-| Tampilan Utama & Peta | Hasil Rute & Perbandingan |
-|---|---|
-| `![Tampilan Utama](assets/utama.png)` | `![Hasil Rute](assets/rute.png)` |
-
-
+**Tampilan Utama Dan Video Demo**
+1. Foto Tampilan web
+aset/foto.png
+2. Video Demo
+aset/video.mp4
 ---
 
 ## Fitur Utama
